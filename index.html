@@ -1122,7 +1122,7 @@
       <div class="ppthai" id="ppThai">สวัสดี</div>
       <div class="pprom" id="ppRom">sà-wàt-dee</div>
       <div class="ppen" id="ppEn">hello</div>
-      <div class="soundrow"><button class="soundbtn voice" id="ppSayBtn">🗣️ Hear it</button></div>
+      <div class="soundrow"><button class="soundbtn voice" id="ppSayBtn">🗣️ Hear it</button><button class="soundbtn" id="ppSlowBtn">🐢 Slow</button></div>
     </div>
     <div class="pnav">
       <button class="pprev" id="ppPrev">← Prev</button>
@@ -4756,6 +4756,7 @@ renderPP = function(){
   speak(w.th);
 };
 document.getElementById("ppSayBtn").onclick = ()=> speak(ppList[ppIdx].th, undefined, true);
+document.getElementById("ppSlowBtn").onclick = ()=> speakSlow(ppList[ppIdx].th);
 
 // Quiz mode: auto-play only on reveal (after answering), plus Hear it again + Slow buttons —
 // now covers both Word Games and Sentences Practice
