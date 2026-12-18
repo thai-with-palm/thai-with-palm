@@ -5000,7 +5000,7 @@ function alRenderLesson(){
   let h = `<div class="al-tabs">
     <button class="al-tab ${alMode==="learn"?"active":""}" data-m="learn"><span>📖</span>Learn</button>
     <button class="al-tab" data-m="listen"><span>👂</span>Listen</button>
-    ${alLesson===-8 ? `<button class="al-tab" data-m="sound"><span>🔤</span>ก → sound</button>` : `<button class="al-tab" data-m="pic"><span>🖼️</span>Pic → ก</button>
+    ${alLesson===-8 ? `<button class="al-tab" data-m="nameletter"><span>🔊</span>Gor → ก</button><button class="al-tab" data-m="letname"><span>🔤</span>ก → Gor</button>` : `<button class="al-tab" data-m="pic"><span>🖼️</span>Pic → ก</button>
     <button class="al-tab" data-m="letter"><span>🔤</span>ก → Pic</button>`}</div>`;
   h += `<div class="al-grid">${L.map((x,i)=>`<button class="al-tile ${i===alIdx?"sel":""}" data-i="${i}">${x.l}</button>`).join("")}</div>`;
   h += `<div class="al-card">
@@ -5033,14 +5033,10 @@ function alStartQuiz(kind){
   alQ = {kind, qs: shuffle(pool).slice(0,n), i:0, score:0, done:false, opts:[], total:n, missed:[], fixed:0, round:0};
   alView="quiz"; alRender();
 }
-const alSoundLabel = c => c.s.charAt(0)==="—" ? "silent" : c.s;     // อ is only a vowel carrier = silent
-function alSoundOptions(q){
-  const seen = new Set([q.s]), out = [];
-  shuffle(alLetters(alLesson).concat(shuffle(AL_DATA))).forEach(x=>{ if(out.length<3 && !seen.has(x.s)){ seen.add(x.s); out.push(x); } });
-  return shuffle([q].concat(out));
-}
+// letter names used in the Consonant Review decks (Gor, Ngor, Nor … Jor, Hǎor …)
+const AL_EV_NAME = {"ก":"Gor","ง":"Ngor","น":"Nor","ม":"Mor","ร":"Ror","ล":"Lor","ว":"Wor","ย":"Yor","ด":"Dor","ต":"Dtor","ท":"Thor","ส":"Sǎor","บ":"Bor","ค":"Khor","อ":"Or","ป":"Bpor","จ":"Jor","ห":"Hǎor","พ":"Phor","ช":"Chor","ข":"Khǎor"};
+const alEvName = c => AL_EV_NAME[c.l] || alNameRom(c);
 function alOptionsFor(q){
-  if(alQ && alQ.kind==="sound") return alSoundOptions(q);
   const pool = alLetters(alLesson);
   let others = shuffle(pool.filter(x=>x.l!==q.l));
   if(others.length<3) others = others.concat(shuffle(AL_DATA.filter(x=>x.l!==q.l && !others.includes(x)))).slice(0,3);
@@ -5050,15 +5046,17 @@ function alRenderQ(){
   const Q = alQ, q = Q.qs[Q.i];
   if(!Q.opts[Q.i]) Q.opts[Q.i] = Q.kind==="class" ? [{k:"m"},{k:"h"},{k:"l"}] : alOptionsFor(q);
   const opts = Q.opts[Q.i];
-  $al("alSub").textContent = {listen:"Listen & pick the letter",pic:"Picture → pick the letter",letter:"Letter → pick the picture",sound:"Letter → first sound",class:"Which class is this letter?"}[Q.kind];
+  $al("alSub").textContent = {listen:"Listen & pick the letter",pic:"Picture → pick the letter",letter:"Letter → pick the picture",nameletter:"Name → pick the letter",letname:"Letter → pick the name",class:"Which class is this letter?"}[Q.kind];
   let h = `<div class="al-progress"><i style="width:${(Q.i/Q.qs.length)*100}%"></i></div>`;
   h += `<div class="al-count al-qcount">Question ${Q.i+1} / ${Q.qs.length}</div>`;
   if(Q.kind==="listen"){
     h += `<div class="al-prompt al-listen"><div class="hint">👂 Which letter did you hear?</div><div class="al-row"><button class="al-btn" id="alQHear"><span class="ic">🔊</span>Tap to hear</button><button class="al-btn slow" id="alQSlow"><span class="ic">🐢</span>Slow</button></div></div>`;
   } else if(Q.kind==="pic"){
     h += `<div class="al-prompt"><div class="hint">Which letter starts this word?</div><div class="al-emoji">${q.e}</div><div class="al-en">${q.en}</div></div>`;
-  } else if(Q.kind==="sound"){
-    h += `<div class="al-prompt"><div class="hint">What is the first sound of this letter?</div><div class="al-bigletter">${q.l}</div></div>`;
+  } else if(Q.kind==="nameletter"){
+    h += `<div class="al-prompt"><div class="hint">Which letter is this?</div><div class="al-bigletter" style="font-family:var(--sans);font-size:64px">${alEvName(q)}</div><div class="al-row"><button class="al-btn" id="alQHear"><span class="ic">🔊</span>Hear it</button><button class="al-btn slow" id="alQSlow"><span class="ic">🐢</span>Slow</button></div></div>`;
+  } else if(Q.kind==="letname"){
+    h += `<div class="al-prompt"><div class="hint">What is the name of this letter?</div><div class="al-bigletter">${q.l}</div></div>`;
   } else if(Q.kind==="class"){
     h += `<div class="al-prompt"><div class="hint">Is this letter Mid, High or Low class?</div><div class="al-bigletter">${q.l}</div></div>`;
   } else {
@@ -5068,8 +5066,8 @@ function alRenderQ(){
       ? `<button class="al-opt clsopt" data-i="${i}" style="background:${AL_CLASS[o.k].c};color:#fff"><i class="al-n">${i+1}</i>${AL_CLASS[o.k].n}</button>`
       : Q.kind==="letter"
       ? `<button class="al-opt pic" data-i="${i}"><i class="al-n">${i+1}</i><span>${o.e}</span>${o.en}</button>`
-      : Q.kind==="sound"
-      ? `<button class="al-opt" data-i="${i}" style="font-family:var(--sans);font-size:30px"><i class="al-n">${i+1}</i>${alSoundLabel(o)}</button>`
+      : Q.kind==="letname"
+      ? `<button class="al-opt" data-i="${i}" style="font-family:var(--sans);font-size:30px"><i class="al-n">${i+1}</i>${alEvName(o)}</button>`
       : `<button class="al-opt" data-i="${i}"><i class="al-n">${i+1}</i>${o.l}</button>`).join("")}</div>`;
   h += `<div class="al-fb" id="alFb"></div>`;
   $al("alBody").innerHTML = h;
@@ -5082,7 +5080,7 @@ function alRenderQ(){
 function alAnswer(i){
   const Q=alQ; if(Q.done) return;
   Q.done = true;
-  const q=Q.qs[Q.i], opts=Q.opts[Q.i], isCls = Q.kind==="class", same = o => isCls ? o.k===q.c : Q.kind==="sound" ? o.s===q.s : o.l===q.l, ok = same(opts[i]);
+  const q=Q.qs[Q.i], opts=Q.opts[Q.i], isCls = Q.kind==="class", same = o => isCls ? o.k===q.c : o.l===q.l, ok = same(opts[i]);
   if(ok){ Q.score++; if(Q.round>0) Q.fixed++; } else (Q.missed=Q.missed||[]).push(q);
   document.querySelectorAll("#alBody .al-opt").forEach((b,k)=>{
     b.disabled = true;
@@ -5092,7 +5090,7 @@ function alAnswer(i){
   $al("alFb").innerHTML = `<div class="al-card">
       <div class="verdict ${ok?"ok":"no"}">${ok?"✅ Correct!":"❌ Not quite — it's:"}${isCls?" "+alTag(q):""}</div>
       <div class="line">${alName(q)} ${q.w}</div>
-      <div class="al-rom">${alNameRom(q)} · ${q.rom} · ${q.en} ${q.e}</div>
+      <div class="al-rom">${alLesson===-8 ? alEvName(q)+" · "+q.rom : alNameRom(q)+" · "+q.rom} · ${q.en} ${q.e}</div>
       <div class="al-row"><button class="al-btn" id="alFbHear">🔊 Again</button><button class="al-btn slow" id="alFbSlow">🐢 Slow</button><button class="al-btn next" id="alFbNext" style="flex:2.2">${last?"See score ▶":"Next ▶"}</button></div></div>`;
   $al("alFbHear").onclick=()=>alHear(q);
   $al("alFbSlow").onclick=()=>alSlow(q);
@@ -5117,7 +5115,7 @@ function alRenderResult(){
       ${miss ? `<div class="al-row"><button class="al-btn next" id="alRepeat">🔁 Repeat mistakes (${miss})</button></div>` : ""}
       <div class="al-row"><button class="al-btn ${miss?"ghost":"next"}" id="alAgain">🔁 Try again</button></div>
       <div class="al-row"><button class="al-btn ghost" id="alToLesson">${Q.kind==="class"?"Back to menu":"Back to letters"}</button><button class="al-btn ghost" id="alToMenu">All lessons</button></div></div>` + scCardHTML("sc_al");
-  scMount("sc_al", ()=>({ game:"Thai Alphabet · "+({listen:"Listen & pick",pic:"Picture → letter",letter:"Letter → picture",sound:"Letter → first sound",class:"Which class?"}[Q.kind]||Q.kind)+" · "+(alLesson===-1?"All 44 letters":alLesson===-8?"Everyday consonants (21)":AL_CLS_LESSON[alLesson]?AL_CLASS[AL_CLS_LESSON[alLesson]].n:"Lesson "+(alLesson+1)), score:Q.score, total:n, detail: Q.round>0 ? ("Repeated mistakes: "+(Q.score-Q.fixed)+" right first time + "+Q.fixed+" fixed on repeat") : "" }));
+  scMount("sc_al", ()=>({ game:"Thai Alphabet · "+({listen:"Listen & pick",pic:"Picture → letter",letter:"Letter → picture",nameletter:"Name → letter",letname:"Letter → name",class:"Which class?"}[Q.kind]||Q.kind)+" · "+(alLesson===-1?"All 44 letters":alLesson===-8?"Everyday consonants (21)":AL_CLS_LESSON[alLesson]?AL_CLASS[AL_CLS_LESSON[alLesson]].n:"Lesson "+(alLesson+1)), score:Q.score, total:n, detail: Q.round>0 ? ("Repeated mistakes: "+(Q.score-Q.fixed)+" right first time + "+Q.fixed+" fixed on repeat") : "" }));
   if($al("alRepeat")) $al("alRepeat").onclick=()=>{ Q.qs=shuffle(Q.missed); Q.missed=[]; Q.i=0; Q.opts=[]; Q.done=false; Q.round++; alView="quiz"; alRender(); };
   $al("alAgain").onclick=()=>alStartQuiz(Q.kind);
   $al("alToLesson").onclick=()=>{ if(Q.kind==="class"){ alView="menu"; } else { alView="lesson"; alMode="learn"; } alRender(); };
