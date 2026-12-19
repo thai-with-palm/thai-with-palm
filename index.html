@@ -1310,6 +1310,20 @@
 <div id="confetti"></div>
 
 <script>
+/* Auto-update: if this page was served from an old cached copy, fetch the newest one and reload into it. */
+const APP_BUILD = "20261220024417";
+(function(){
+  try{
+    fetch(location.pathname + "?_chk=" + Date.now(), {cache:"no-store"}).then(r=>r.text()).then(t=>{
+      const m = t.match(/const APP_BUILD = "(\d+)"/);
+      if(m && m[1] !== APP_BUILD && !/[?&]_b=/.test(location.search)){
+        const u = new URL(location.href); u.searchParams.set("_b", m[1]); location.replace(u.toString());
+      }
+    }).catch(()=>{});
+  }catch(e){}
+})();
+</script>
+<script>
 /* ---------------- tone model ---------------- */
 const TONES = {
   mid:    {name:"Mid",     color:"#9AA0A6", path:"M6,30 C 30,31 70,31 94,32",   freqs:[220,220,216,214]},
