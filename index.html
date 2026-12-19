@@ -4923,6 +4923,9 @@ function alQCount(i){ return alLetters(i).length; }   // every letter of the les
 const AL_VOICE_LETTER = {"ฃ":"ข","ฅ":"ค","ฆ":"ค","ฌ":"ช","ฎ":"ด","ฏ":"ต","ฐ":"ถ","ฑ":"ท","ฒ":"ท","ณ":"น","ภ":"พ","ษ":"ส","ศ":"ส","ฬ":"ล","ญ":"ย"};
 const AL_VOICE_WORD = {"ฤๅษี":"รือสี","ชฎา":"ชะดา","ปฏัก":"ปะตัก","มณโฑ":"มนโท","ผู้เฒ่า":"ผู้เท่า","เฌอ":"เชอ","ฐาน":"ถาน","เณร":"เนน","ทหาร":"ทะหาน","ระฆัง":"ระคัง","จุฬา":"จุลา","ศาลา":"สาลา","ยักษ์":"ยัก"};
 function alSay(c){ return (AL_VOICE_LETTER[c.l]||c.l)+"อ "+(AL_VOICE_WORD[c.w]||c.w); }
+// Name → letter game: say ONLY the letter's own sound ("วอ" for Wor), not the picture word
+function alSayName(c){ return (AL_VOICE_LETTER[c.l]||c.l)+"อ"; }
+const alSayQ = c => (alQ && alQ.kind==="nameletter") ? alSayName(c) : alSay(c);
 function alHear(c){ speak(alSay(c), undefined, true); }
 function alSlow(c){ speakSlow(alSay(c)); }
 function alTag(c){ const k=AL_CLASS[c.c]; return `<span class="al-tag" style="background:${k.c}">${k.n}</span>`; }
@@ -5072,8 +5075,8 @@ function alRenderQ(){
   h += `<div class="al-fb" id="alFb"></div>`;
   $al("alBody").innerHTML = h;
   const body = $al("alBody");
-  if($al("alQHear")) $al("alQHear").onclick=()=>alHear(q);
-  if($al("alQSlow")) $al("alQSlow").onclick=()=>alSlow(q);
+  if($al("alQHear")) $al("alQHear").onclick=()=>speak(alSayQ(q), undefined, true);
+  if($al("alQSlow")) $al("alQSlow").onclick=()=>speakSlow(alSayQ(q));
   body.querySelectorAll(".al-opt").forEach(b=> b.onclick=()=>alAnswer(+b.dataset.i));
   if(Q.kind==="listen") setTimeout(()=>speak(alSay(q)), 250);   // plays once when the question appears
 }
@@ -5092,10 +5095,10 @@ function alAnswer(i){
       <div class="line">${alName(q)} ${q.w}</div>
       <div class="al-rom">${alLesson===-8 ? alEvName(q)+" · "+q.rom : alNameRom(q)+" · "+q.rom} · ${q.en} ${q.e}</div>
       <div class="al-row"><button class="al-btn" id="alFbHear">🔊 Again</button><button class="al-btn slow" id="alFbSlow">🐢 Slow</button><button class="al-btn next" id="alFbNext" style="flex:2.2">${last?"See score ▶":"Next ▶"}</button></div></div>`;
-  $al("alFbHear").onclick=()=>alHear(q);
-  $al("alFbSlow").onclick=()=>alSlow(q);
+  $al("alFbHear").onclick=()=>speak(alSayQ(q), undefined, true);
+  $al("alFbSlow").onclick=()=>speakSlow(alSayQ(q));
   $al("alFbNext").onclick=()=>{ if(last){ alFinish(); } else { Q.i++; Q.done=false; alRenderQ(); } };
-  if(Q.kind!=="listen") speak(alSay(q));        // one automatic play after the answer (listen mode already played it)
+  if(Q.kind!=="listen") speak(alSayQ(q));        // one automatic play after the answer (listen mode already played it)
 }
 function alFinish(){
   // new "_full" keys: older saved scores were out of 10, these are out of every letter
