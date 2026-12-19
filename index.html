@@ -5092,8 +5092,8 @@ function alAnswer(i){
   const last = Q.i===Q.qs.length-1;
   $al("alFb").innerHTML = `<div class="al-card">
       <div class="verdict ${ok?"ok":"no"}">${ok?"✅ Correct!":"❌ Not quite — it's:"}${isCls?" "+alTag(q):""}</div>
-      <div class="line">${alName(q)} ${q.w}</div>
-      <div class="al-rom">${alLesson===-8 ? alEvName(q)+" · "+q.rom : alNameRom(q)+" · "+q.rom} · ${q.en} ${q.e}</div>
+      <div class="line">${alLesson===-8 ? alSayName(q) : alName(q)+" "+q.w}</div>
+      <div class="al-rom">${alLesson===-8 ? alEvName(q)+" · sound: "+q.s.replace(/^—.*/,"silent") : alNameRom(q)+" · "+q.rom+" · "+q.en+" "+q.e}</div>
       <div class="al-row"><button class="al-btn" id="alFbHear">🔊 Again</button><button class="al-btn slow" id="alFbSlow">🐢 Slow</button><button class="al-btn next" id="alFbNext" style="flex:2.2">${last?"See score ▶":"Next ▶"}</button></div></div>`;
   $al("alFbHear").onclick=()=>speak(alSayQ(q), undefined, true);
   $al("alFbSlow").onclick=()=>speakSlow(alSayQ(q));
