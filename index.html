@@ -4925,7 +4925,7 @@ const AL_VOICE_WORD = {"ฤๅษี":"รือสี","ชฎา":"ชะด�
 function alSay(c){ return (AL_VOICE_LETTER[c.l]||c.l)+"อ "+(AL_VOICE_WORD[c.w]||c.w); }
 // Name → letter game: say ONLY the letter's own sound ("วอ" for Wor), not the picture word
 function alSayName(c){ return (AL_VOICE_LETTER[c.l]||c.l)+"อ"; }
-const alSayQ = c => (alQ && alQ.kind==="nameletter") ? alSayName(c) : alSay(c);
+const alSayQ = c => (alLesson===-8 || (alQ && alQ.kind==="nameletter")) ? alSayName(c) : alSay(c);   // Everyday consonants games: letter sound only
 function alHear(c){ speak(alSay(c), undefined, true); }
 function alSlow(c){ speakSlow(alSay(c)); }
 function alTag(c){ const k=AL_CLASS[c.c]; return `<span class="al-tag" style="background:${k.c}">${k.n}</span>`; }
@@ -5078,7 +5078,7 @@ function alRenderQ(){
   if($al("alQHear")) $al("alQHear").onclick=()=>speak(alSayQ(q), undefined, true);
   if($al("alQSlow")) $al("alQSlow").onclick=()=>speakSlow(alSayQ(q));
   body.querySelectorAll(".al-opt").forEach(b=> b.onclick=()=>alAnswer(+b.dataset.i));
-  if(Q.kind==="listen") setTimeout(()=>speak(alSay(q)), 250);   // plays once when the question appears
+  if(Q.kind==="listen") setTimeout(()=>speak(alSayQ(q)), 250);   // plays once when the question appears
 }
 function alAnswer(i){
   const Q=alQ; if(Q.done) return;
