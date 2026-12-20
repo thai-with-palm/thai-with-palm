@@ -1311,7 +1311,7 @@
 
 <script>
 /* Auto-update: if this page was served from an old cached copy, fetch the newest one and reload into it. */
-const APP_BUILD = "20261220024417";
+const APP_BUILD = "20261220131823";
 (function(){
   try{
     fetch(location.pathname + "?_chk=" + Date.now(), {cache:"no-store"}).then(r=>r.text()).then(t=>{
@@ -4991,6 +4991,7 @@ function alRenderMenu(){
       <span><b>All 44 letters</b><span class="letters" style="font-size:14px;letter-spacing:0;font-family:var(--sans);color:var(--soft)">Mix everything · all 44 letters, random order</span></span>
       <span class="best">${bAll!=null ? "⭐ "+bAll+"/"+AL_DATA.length : ""}</span></button></div>`;
   h += `<div class="al-legend">${["m","h","l"].map(k=>`<span class="al-tag" style="background:${AL_CLASS[k].c}">${AL_CLASS[k].n}</span>`).join("")}</div>`;
+  h += `<div style="text-align:center;font-size:11px;color:#9aa;margin:14px 0 4px">Version ${typeof APP_BUILD!=="undefined"?APP_BUILD:"?"}</div>`;
   $al("alBody").innerHTML = h;
   $al("alClassGame").onclick=()=>{ alLesson=-1; alStartQuiz("class"); };
   $al("alBody").querySelectorAll(".al-lesson[data-l]").forEach(b=> b.onclick=()=>{ alLesson=+b.dataset.l; alIdx=0; alView="lesson"; alMode="learn"; alRender(); alHear(alLetters(alLesson)[0]); });
