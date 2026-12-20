@@ -1311,7 +1311,7 @@
 
 <script>
 /* Auto-update: if this page was served from an old cached copy, fetch the newest one and reload into it. */
-const APP_BUILD = "20261220131823";
+const APP_BUILD = "20261220133207";
 (function(){
   try{
     fetch(location.pathname + "?_chk=" + Date.now(), {cache:"no-store"}).then(r=>r.text()).then(t=>{
@@ -4912,8 +4912,8 @@ function alSave(){ try{ localStorage.setItem(AL_KEY, JSON.stringify(alProg)); }c
 let alView="menu", alLesson=0, alIdx=0, alQ=null;
 
 const AL_CLS_LESSON = {"-2":"m","-3":"h","-4":"l"};   // class lessons
-// "Everyday consonants" — the 21 letters of the Consonant Review decks (Parts 1–3 together), lesson -8
-const AL_EV_ALL = "กงนมรลว"+"ยดตทสบค"+"อปจหพชข";
+// "Everyday consonants" — the 24 letters of the Consonant Review decks (Parts 1–3 together), lesson -8
+const AL_EV_ALL = "กงนมรลว"+"ยดตทสบค"+"อปจหพชข"+"ผซฟ";
 const alPick = str => [...str].map(ch=>AL_DATA.find(c=>c.l===ch));
 function alLetters(i){
   if(AL_CLS_LESSON[i]) return AL_DATA.filter(c=>c.c===AL_CLS_LESSON[i]);
@@ -4969,7 +4969,7 @@ function alRenderMenu(){
       <span><b>Lesson ${i+1}</b><span class="letters">${L.map(c=>c.l).join(" ")}</span></span>
       <span class="best">${best!=null ? "⭐ "+best+"/"+L.length : n+" letters"}</span></button>`;
   });
-  h += '<div class="al-sec">⭐ Everyday consonants — 21 letters</div>';
+  h += '<div class="al-sec">⭐ Everyday consonants — 24 letters</div>';
   const bEv = alProg["l-8_full"], evL = alLetters(-8);
   h += `<button class="al-lesson" data-l="-8"><span class="num" style="background:#E5567F22;color:#E5567F">⭐</span>
       <span><b>Everyday consonants · ${evL.length} letters</b><span class="letters" style="font-size:18px;letter-spacing:1px">${evL.map(c=>c.l).join(" ")}</span></span>
@@ -5012,7 +5012,7 @@ function alWriteOpen(c){
 const alAnimSrc = c => "alphabet/anim/c"+String(AL_DATA.indexOf(c)+1).padStart(2,"0")+".gif";
 function alRenderLesson(){
   const L = alLetters(alLesson);
-  $al("alSub").textContent = alLesson===-8 ? "Everyday consonants · 21 letters" : AL_CLS_LESSON[alLesson] ? AL_CLASS[AL_CLS_LESSON[alLesson]].n+" · "+L.length+" letters" : alLesson<0 ? "All 44 letters" : "Lesson "+(alLesson+1)+" · "+L.map(c=>c.l).join(" ");
+  $al("alSub").textContent = alLesson===-8 ? "Everyday consonants · 24 letters" : AL_CLS_LESSON[alLesson] ? AL_CLASS[AL_CLS_LESSON[alLesson]].n+" · "+L.length+" letters" : alLesson<0 ? "All 44 letters" : "Lesson "+(alLesson+1)+" · "+L.map(c=>c.l).join(" ");
   if(alIdx>=L.length) alIdx=0;
   const c = L[alIdx];
   let h = `<div class="al-tabs">
@@ -5052,7 +5052,7 @@ function alStartQuiz(kind){
   alView="quiz"; alRender();
 }
 // letter names used in the Consonant Review decks (Gor, Ngor, Nor … Jor, Hǎor …)
-const AL_EV_NAME = {"ก":"Gor","ง":"Ngor","น":"Nor","ม":"Mor","ร":"Ror","ล":"Lor","ว":"Wor","ย":"Yor","ด":"Dor","ต":"Dtor","ท":"Thor","ส":"Sǎor","บ":"Bor","ค":"Khor","อ":"Or","ป":"Bpor","จ":"Jor","ห":"Hǎor","พ":"Phor","ช":"Chor","ข":"Khǎor"};
+const AL_EV_NAME = {"ก":"Gor","ง":"Ngor","น":"Nor","ม":"Mor","ร":"Ror","ล":"Lor","ว":"Wor","ย":"Yor","ด":"Dor","ต":"Dtor","ท":"Thor","ส":"Sǎor","บ":"Bor","ค":"Khor","อ":"Or","ป":"Bpor","จ":"Jor","ห":"Hǎor","พ":"Phor","ช":"Chor","ข":"Khǎor","ผ":"Phǎor","ซ":"Sor","ฟ":"For"};
 const alEvName = c => AL_EV_NAME[c.l] || alNameRom(c);
 function alOptionsFor(q){
   const pool = alLetters(alLesson);
