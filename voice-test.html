@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voice test</title>
+<style>body{font-family:Nunito,system-ui,sans-serif;background:#fff7f1;margin:0;padding:16px;max-width:520px;margin:auto}h1{font-size:20px}h2{font-size:16px;margin:18px 0 6px}
+button{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0;padding:12px 14px;border:0;border-radius:14px;background:#fff;box-shadow:0 1px 4px #0002;font-size:20px;text-align:left}
+button b{background:#e8559a;color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+button small{margin-left:auto;font-size:13px;color:#888}</style></head><body>
+<h1>🔊 Which one sounds like <u>Phǎor</u> (one smooth sound)?</h1>
+<p>Tap each number. Tell me the number that sounds right.</p>
+<div id="o"></div>
+<script>
+const G=[["ผ  (Phǎor)",[["ผอ","now (the one you don't like)"],["ผ","letter alone"],["ผออ","long"],["ผอม","real word 'thin'"],["ผอ ผอ","twice"]]],
+         ["ฟ  (For)",[["ฟอ","now"],["ฟ","letter alone"],["ฟออ","long"]]]];
+const a=new Audio();let n=0;
+G.forEach(([h,l])=>{const H=document.createElement("h2");H.textContent=h;o.appendChild(H);
+ l.forEach(([t,d])=>{n++;const b=document.createElement("button");b.innerHTML="<b>"+n+"</b> "+t+" <small>"+d+"</small>";
+  b.onclick=()=>{a.pause();a.src="https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=th&client=gtx&q="+encodeURIComponent(t);a.play().catch(()=>{a.src="https://translate.google.com/translate_tts?ie=UTF-8&tl=th&client=tw-ob&q="+encodeURIComponent(t);a.play()})};o.appendChild(b)})});
+</script></body></html>
