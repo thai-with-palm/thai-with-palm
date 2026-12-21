@@ -11,16 +11,24 @@ const G=[["ผ  (Phǎor)",[["ผอ","now (the one you don't like)"],["ผ","let
          ["ฟ  (For)",[["ฟอ","now"],["ฟ","letter alone"],["ฟออ","long"]]],
          ["ง  (Ngor)",[["งอ","now (sounds like 'Ng')"],["ง","letter alone"],["งออ","long"],["งอ งอ","twice"]]],
          ["All 24 as they sound now — tell me any that are wrong",[..."กงนมรลวยดตทสบคอปจหพชขผซฟ"].map(c=>[c+"อ",""])]];
-const a=new Audio();a.preload="auto";let n=0;
-const st=document.createElement("div");st.style.cssText="position:sticky;top:0;background:#3a3340;color:#fff;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:14px";st.textContent="Tap a number to hear it";document.body.insertBefore(st,document.getElementById("o"));
+let n=0, VO=[];
+const st=document.createElement("div");st.style.cssText="position:sticky;top:0;background:#3a3340;color:#fff;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:14px;z-index:5";st.textContent="Tap a number to hear it";document.body.insertBefore(st,document.getElementById("o"));
+const sel=document.createElement("select");sel.style.cssText="width:100%;padding:10px;font-size:15px;border-radius:10px;margin:4px 0 8px";document.body.insertBefore(sel,document.getElementById("o"));
+const lab=document.createElement("div");lab.textContent="Voice (same one the app uses is picked first):";lab.style.cssText="font-size:13px;color:#666";document.body.insertBefore(lab,sel);
+const isTh=v=>/^th\b|th-|th_/i.test(v.lang)||/thai/i.test(v.name);
+function load(){VO=speechSynthesis.getVoices().filter(isTh);sel.innerHTML="";
+  VO.forEach((v,i)=>{const o=document.createElement("option");o.value=i;o.textContent=v.name+" ("+v.lang+")";sel.appendChild(o)});
+  if(!VO.length){const o=document.createElement("option");o.textContent="No Thai voice found on this device";sel.appendChild(o)}
+  const isFemale=v=>/female|women|kanya|premwadee|narisa|achara|somsi/i.test(v.name),isMale=v=>/male|\bmen\b|\bboy\b|niwat|somchai|kritsana/i.test(v.name)&&!isFemale(v);
+  const pick=VO.find(v=>isFemale(v)&&/natural|neural|premium|enhanced/i.test(v.name))||VO.find(isFemale)||VO.find(v=>!isMale(v)&&/natural|neural|premium|enhanced/i.test(v.name))||VO.find(v=>!isMale(v));
+  if(pick)sel.value=VO.indexOf(pick);}
+load();speechSynthesis.onvoiceschanged=load;
 function play(t){
-  st.textContent="⏳ loading "+t+" …";
-  const urls=["https://translate.google.com/translate_tts?ie=UTF-8&tl=th&client=tw-ob&q=","https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=th&client=gtx&q="];
-  let k=0;
-  const go=()=>{ if(k>=urls.length){st.textContent="✖ no sound for "+t+" (browser blocked it)";return}
-    a.pause();a.onerror=()=>{k++;go()};a.src=urls[k]+encodeURIComponent(t);a.playbackRate=0.78;a.volume=1;a.muted=false;a.load();
-    const p=a.play();if(p&&p.then)p.then(()=>{st.textContent="🔊 playing "+t},()=>{k++;go()});};
-  go();
+  const v=VO[sel.value];if(!v){st.textContent="✖ no Thai voice on this device";return}
+  speechSynthesis.cancel();
+  setTimeout(()=>{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang||"th-TH";u.rate=0.78;u.volume=1;
+   u.onstart=()=>st.textContent="🔊 playing "+t+"  —  "+v.name;u.onerror=e=>{if(e.error!=="canceled"&&e.error!=="interrupted")st.textContent="✖ error: "+e.error};
+   speechSynthesis.speak(u);st.textContent="⏳ "+t},80);
 }
 G.forEach(([h,l])=>{const H=document.createElement("h2");H.textContent=h;o.appendChild(H);
  l.forEach(([t,d])=>{n++;const b=document.createElement("button");b.type="button";b.innerHTML="<b>"+n+"</b> "+t+" <small>"+d+"</small>";
