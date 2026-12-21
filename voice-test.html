@@ -3,13 +3,13 @@
 button{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0;padding:12px 14px;border:0;border-radius:14px;background:#fff;box-shadow:0 1px 4px #0002;font-size:20px;text-align:left}
 button b{background:#e8559a;color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
 button small{margin-left:auto;font-size:13px;color:#888}</style></head><body>
-<h1>🔊 Which one sounds like <u>Phǎor</u> (one smooth sound)?</h1>
+<h1>🔊 Round 2 — which sounds best? (full, smooth, long at the end)</h1>
 <p>Tap each number. Tell me the number that sounds right.</p>
 <div id="o"></div>
 <script>
-const G=[["ผ  (Phǎor)",[["ผอ","now (the one you don't like)"],["ผ","letter alone"],["ผออ","long"],["ผอม","real word 'thin'"],["ผอ ผอ","twice"]]],
-         ["ฟ  (For)",[["ฟอ","now"],["ฟ","letter alone"],["ฟออ","long"]]],
-         ["ง  (Ngor)",[["งอ","now (sounds like 'Ng')"],["ง","letter alone"],["งออ","long"],["งอ งอ","twice"]]],
+const G=[["ผ  (Phǎor) — round 2",[["ผอม์","silent ม"],["ผออม์","longer, silent ม"],["ผอ ผออ","twice, 2nd longer"],["ผอม","reference (your pick, has ม)"]]],
+         ["ง  (Ngor) — round 2",[["งอ งออ","2nd longer"],["งออ งออ","both longer"],["งอ งอ งออ","three times"],["งอ งอ","reference (your pick)"]]],
+         ["ฟ  (For) — round 2",[["ฟออ","reference (your pick)"],["ฟอ ฟออ","twice, 2nd longer"],["ฟออ ฟออ","twice, both long"]]],
          ["All 24 as they sound now — tell me any that are wrong",[..."กงนมรลวยดตทสบคอปจหพชขผซฟ"].map(c=>[c+"อ",""])]];
 let n=0, VO=[];
 const st=document.createElement("div");st.style.cssText="position:sticky;top:0;background:#3a3340;color:#fff;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:14px;z-index:5";st.textContent="Tap a number to hear it";document.body.insertBefore(st,document.getElementById("o"));
