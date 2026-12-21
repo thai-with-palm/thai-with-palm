@@ -1311,7 +1311,7 @@
 
 <script>
 /* Auto-update: if this page was served from an old cached copy, fetch the newest one and reload into it. */
-const APP_BUILD = "20261221215551";
+const APP_BUILD = "20261221215634";
 (function(){
   try{
     fetch(location.pathname + "?_chk=" + Date.now(), {cache:"no-store"}).then(r=>r.text()).then(t=>{
@@ -5108,7 +5108,7 @@ function alAnswer(i){
   $al("alFb").innerHTML = `<div class="al-card">
       <div class="verdict ${ok?"ok":"no"}">${ok?"✅ Correct!":"❌ Not quite — it's:"}${isCls?" "+alTag(q):""}</div>
       <div class="line">${alLesson===-8 ? q.l : alName(q)+" "+q.w}</div>
-      <div class="al-rom">${alLesson===-8 ? alEvName(q)+" · sound: "+q.s.replace(/^—.*/,"silent") : alNameRom(q)+" · "+q.rom+" · "+q.en+" "+q.e}</div>
+      <div class="al-rom">${alLesson===-8 ? alEvName(q) : alNameRom(q)+" · "+q.rom+" · "+q.en+" "+q.e}</div>
       <div class="al-row"><button class="al-btn" id="alFbHear">🔊 Again</button><button class="al-btn slow" id="alFbSlow">🐢 Slow</button><button class="al-btn next" id="alFbNext" style="flex:2.2">${last?"See score ▶":"Next ▶"}</button></div></div>`;
   $al("alFbHear").onclick=()=>speak(alSayQ(q), undefined, true);
   $al("alFbSlow").onclick=()=>speakSlow(alSayQ(q));
