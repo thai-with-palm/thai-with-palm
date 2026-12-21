@@ -11,8 +11,18 @@ const G=[["ผ  (Phǎor)",[["ผอ","now (the one you don't like)"],["ผ","let
          ["ฟ  (For)",[["ฟอ","now"],["ฟ","letter alone"],["ฟออ","long"]]],
          ["ง  (Ngor)",[["งอ","now (sounds like 'Ng')"],["ง","letter alone"],["งออ","long"],["งอ งอ","twice"]]],
          ["All 24 as they sound now — tell me any that are wrong",[..."กงนมรลวยดตทสบคอปจหพชขผซฟ"].map(c=>[c+"อ",""])]];
-const a=new Audio();let n=0;
+const a=new Audio();a.preload="auto";let n=0;
+const st=document.createElement("div");st.style.cssText="position:sticky;top:0;background:#3a3340;color:#fff;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:14px";st.textContent="Tap a number to hear it";document.body.insertBefore(st,document.getElementById("o"));
+function play(t){
+  st.textContent="⏳ loading "+t+" …";
+  const urls=["https://translate.google.com/translate_tts?ie=UTF-8&tl=th&client=tw-ob&q=","https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=th&client=gtx&q="];
+  let k=0;
+  const go=()=>{ if(k>=urls.length){st.textContent="✖ no sound for "+t+" (browser blocked it)";return}
+    a.pause();a.onerror=()=>{k++;go()};a.src=urls[k]+encodeURIComponent(t);a.playbackRate=0.78;a.volume=1;a.muted=false;a.load();
+    const p=a.play();if(p&&p.then)p.then(()=>{st.textContent="🔊 playing "+t},()=>{k++;go()});};
+  go();
+}
 G.forEach(([h,l])=>{const H=document.createElement("h2");H.textContent=h;o.appendChild(H);
- l.forEach(([t,d])=>{n++;const b=document.createElement("button");b.innerHTML="<b>"+n+"</b> "+t+" <small>"+d+"</small>";
-  b.onclick=()=>{a.pause();a.src="https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=th&client=gtx&q="+encodeURIComponent(t);a.play().catch(()=>{a.src="https://translate.google.com/translate_tts?ie=UTF-8&tl=th&client=tw-ob&q="+encodeURIComponent(t);a.play()})};o.appendChild(b)})});
+ l.forEach(([t,d])=>{n++;const b=document.createElement("button");b.type="button";b.innerHTML="<b>"+n+"</b> "+t+" <small>"+d+"</small>";
+  b.addEventListener("click",()=>play(t));o.appendChild(b)})});
 </script></body></html>
