@@ -1311,7 +1311,7 @@
 
 <script>
 /* Auto-update: if this page was served from an old cached copy, fetch the newest one and reload into it. */
-const APP_BUILD = "20261221223459";
+const APP_BUILD = "20261221223905";
 (function(){
   try{
     fetch(location.pathname + "?_chk=" + Date.now(), {cache:"no-store"}).then(r=>r.text()).then(t=>{
@@ -4939,7 +4939,7 @@ const AL_VOICE_WORD = {"ฤๅษี":"รือสี","ชฎา":"ชะด�
 function alSay(c){ return (AL_VOICE_LETTER[c.l]||c.l)+"อ "+(AL_VOICE_WORD[c.w]||c.w); }
 // Name → letter game: say ONLY the letter's own sound ("วอ" for Wor), not the picture word
 // spoken name in the Everyday games: a longer, smoother sound for letters the device voice cuts short (chosen by listening tests)
-const AL_EV_SAY = {"ง":"งออออออ","ฟ":"ฟออ"};
+const AL_EV_SAY = {"ง":"งออออออ","ฟ":"ฟออ","ผ":"ผอม์"};
 function alSayName(c){ return AL_EV_SAY[c.l] || (AL_VOICE_LETTER[c.l]||c.l)+"อ"; }
 const alSayQ = c => (alLesson===-8 || (alQ && alQ.kind==="nameletter")) ? alSayName(c) : alSay(c);   // Everyday consonants games: letter sound only
 function alHear(c){ speak(alSay(c), undefined, true); }
