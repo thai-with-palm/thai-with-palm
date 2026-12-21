@@ -8,7 +8,9 @@ button small{margin-left:auto;font-size:13px;color:#888}</style></head><body>
 <div id="o"></div>
 <script>
 const G=[["ผ  (Phǎor)",[["ผอ","now (the one you don't like)"],["ผ","letter alone"],["ผออ","long"],["ผอม","real word 'thin'"],["ผอ ผอ","twice"]]],
-         ["ฟ  (For)",[["ฟอ","now"],["ฟ","letter alone"],["ฟออ","long"]]]];
+         ["ฟ  (For)",[["ฟอ","now"],["ฟ","letter alone"],["ฟออ","long"]]],
+         ["ง  (Ngor)",[["งอ","now (sounds like 'Ng')"],["ง","letter alone"],["งออ","long"],["งอ งอ","twice"]]],
+         ["All 24 as they sound now — tell me any that are wrong",[..."กงนมรลวยดตทสบคอปจหพชขผซฟ"].map(c=>[c+"อ",""])]];
 const a=new Audio();let n=0;
 G.forEach(([h,l])=>{const H=document.createElement("h2");H.textContent=h;o.appendChild(H);
  l.forEach(([t,d])=>{n++;const b=document.createElement("button");b.innerHTML="<b>"+n+"</b> "+t+" <small>"+d+"</small>";
